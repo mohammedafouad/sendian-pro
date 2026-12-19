@@ -198,10 +198,29 @@ section{position:relative}
 .growth-steps li::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;flex:none;transition:background .4s}
 .growth-steps li.on{color:var(--ink);transform:translateX(-6px)}
 .growth-steps li.on::before{background:var(--green);border-color:var(--green)}
-.plant{width:100%;max-width:460px;justify-self:center}
-.plant .stem{fill:none;stroke:var(--green);stroke-width:6;stroke-linecap:round}
-.plant .leaf{transform-box:fill-box;transform-origin:center bottom;transform:scale(0);transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
-.plant .leaf.on{transform:scale(1)}
+.planting{width:100%;max-width:480px;justify-self:center;--t:0}
+.planting .pl-hand,.planting .pl-seed{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.planting .pl-hand,.planting .pl-seed,.planting .pl-thumb,.planting .pl-plant,.planting .pl-leaf,.planting .pl-cover,.planting .pl-breeze{animation-duration:9s;animation-timing-function:ease-in-out;animation-fill-mode:both;animation-play-state:paused;animation-delay:calc(var(--t) * -1s)}
+.planting .pl-hand{animation-name:pl-place}
+.planting .pl-seed{animation-name:pl-drop}
+.planting .pl-thumb{animation-name:pl-release}
+.planting .pl-cover{animation-name:pl-fill}
+.planting .pl-plant{animation-name:pl-grow;transform-origin:103px 222px}
+.planting .pl-leaf{animation-name:pl-left}
+.planting .pl-right{animation-name:pl-right}
+.planting .pl-top{animation-name:pl-top}
+.planting .pl-breeze{animation-name:pl-wind;transform-origin:103px 220px}
+}
+@keyframes pl-place{0%,100%{opacity:0;transform:translate(45px,-85px)}6%,14%{opacity:1;transform:translate(4px,-65px)}25%,31%{opacity:1;transform:translate(0,0)}41%,99%{opacity:0;transform:translate(65px,-72px)}}
+@keyframes pl-drop{0%,100%{opacity:0;transform:translate(45px,-85px)}6%,14%{opacity:1;transform:translate(4px,-65px)}25%,27%{opacity:1;transform:translate(0,0)}34%{opacity:1;transform:translate(0,19px)}39%,99%{opacity:0;transform:translate(0,26px)}}
+@keyframes pl-release{0%,26%,50%,100%{transform:translateX(0)}30%,42%{transform:translateX(8px)}}
+@keyframes pl-fill{0%,33%,100%{transform:translateY(14px)}41%,94%{transform:translateY(0)}}
+@keyframes pl-grow{0%,41%,100%{transform:scaleY(0)}65%,92%{transform:scaleY(1)}}
+@keyframes pl-left{0%,48%,99%,100%{transform:scale(0) rotate(34deg)}62%{transform:scale(1.04)}67%,91%{transform:scale(1)}}
+@keyframes pl-right{0%,53%,99%,100%{transform:scale(0) rotate(-34deg)}67%{transform:scale(1.04)}72%,91%{transform:scale(1)}}
+@keyframes pl-top{0%,60%,98%,100%{transform:scale(0)}74%{transform:scale(1.05)}79%,91%{transform:scale(1)}}
+@keyframes pl-wind{0%,65%,100%{transform:rotate(0)}74%,91%{transform:rotate(2deg)}83%{transform:rotate(-2deg)}}
 
 /* ---------- services ---------- */
 .tabs{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px}
@@ -326,6 +345,49 @@ dialog[open]{animation:dlg .45s var(--ease)}
 #brandDlg img{max-height:120px;margin:0 auto 18px}
 #brandDlg h3{font-size:1.5rem;margin-bottom:10px}
 #brandDlg p{color:var(--muted)}
+/* brand showcase (3D coverflow of the real packs) */
+#showDlg{width:min(1180px,96vw);height:min(880px,94dvh);max-width:none;max-height:none;overflow:hidden;background:#e9f1de}
+#showDlg .dlg-close{top:22px;inset-inline-end:22px;width:52px;height:52px;background:#fff;border:2px solid var(--leaf);box-shadow:0 10px 24px -12px rgba(10,43,31,.4);transition:transform .3s var(--ease)}
+#showDlg .dlg-close:hover{transform:rotate(90deg)}
+.sc{position:relative;isolation:isolate;background:radial-gradient(80% 65% at 50% 48%,#fdfef9 0%,#f1f6e8 55%,#e2edd4 100%);height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:24px 28px 26px}
+.sc-top{display:flex;align-items:center;gap:14px;padding-inline-end:70px;animation:sc-fade .6s var(--ease) both}
+.sc-top img{height:62px;width:auto;max-width:150px;object-fit:contain}
+.sc-top h3{font-size:1.15rem;margin:0;color:var(--ink)}
+.sc-top p{margin:0;color:var(--muted);font-size:.9rem}
+.sc-wm{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(4.5rem,15vw,12.5rem);font-weight:700;line-height:1;color:rgba(17,133,66,.09);white-space:nowrap;pointer-events:none;z-index:-1;animation:sc-wm 1.4s var(--ease) both}
+.sc-stage{position:relative;direction:ltr;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sc-item{position:absolute;left:50%;top:50%;height:auto;aspect-ratio:41/48;object-fit:contain;mix-blend-mode:multiply;cursor:pointer;transform-origin:50% 55%;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .55s ease,filter .55s ease;-webkit-user-drag:none}
+.sc-item:not(.on){filter:saturate(.85)}
+.sc-item.on{cursor:default;animation:sc-float 4.2s ease-in-out infinite}
+.sc-item.enter{animation:sc-in 1s cubic-bezier(.2,.9,.25,1.1) both;animation-delay:var(--dl,0ms)}
+.sc-cap{text-align:center;display:grid;gap:4px;justify-items:center;min-height:118px;align-content:end;padding-bottom:16px}
+.sc-cap.swap > *{animation:sc-cap .6s var(--ease) both}
+.sc-cap.swap > :nth-child(2){animation-delay:.06s}
+.sc-cap.swap > :nth-child(3){animation-delay:.12s}
+.sc-vr{direction:ltr;letter-spacing:.32em;text-transform:uppercase;font-weight:700;font-size:.9rem;color:var(--muted)}
+.sc-ar{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.3;color:var(--ink)}
+.sc-en{color:var(--muted);font-size:.9rem;direction:ltr}
+.sc-nav{display:flex;align-items:center;justify-content:center;gap:16px;direction:ltr}
+.sc-btn{width:54px;height:54px;flex:none;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:1.7rem;line-height:1;display:grid;place-items:center;box-shadow:0 12px 26px -14px rgba(10,43,31,.45);transition:transform .3s var(--ease),background .3s,color .3s}
+.sc-btn:hover{background:var(--green);color:#fff;transform:scale(1.08)}
+.sc-dots{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;max-width:min(560px,60vw)}
+.sc-dots button{border:0;background:none;padding:10px 4px;display:grid;place-items:center}
+.sc-dots button::before{content:"";width:9px;height:9px;border-radius:99px;background:rgba(10,43,31,.22);transition:width .45s var(--ease),background .45s}
+.sc-dots button[aria-current="true"]::before{width:34px;background:var(--green)}
+.sc-num{min-width:64px;text-align:center;font-weight:700;color:var(--muted);font-size:.9rem}
+@keyframes sc-in{from{opacity:0;translate:0 90px}}
+@keyframes sc-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes sc-cap{from{opacity:0;transform:translateY(14px)}}
+@keyframes sc-fade{from{opacity:0;transform:translateY(-10px)}}
+@keyframes sc-wm{from{opacity:0;letter-spacing:.2em}}
+@media (max-width:620px){
+  #showDlg{width:100vw;height:100dvh;border-radius:0}
+  .sc{padding:18px 14px 18px}
+  .sc-top img{height:46px}
+  .sc-btn{width:46px;height:46px}
+  .sc-num{display:none}
+  .sc-cap{min-height:100px}
+}
 
 .to-top{position:fixed;bottom:24px;inset-inline-start:24px;width:50px;height:50px;border-radius:50%;border:0;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(17,133,66,.8);opacity:0;transform:translateY(20px);transition:.4s var(--ease);z-index:90}
 .to-top.show{opacity:1;transform:none}
@@ -458,7 +520,7 @@ dialog[open]{animation:dlg .45s var(--ease)}
 <section class="sec" id="about">
   <div class="wrap about-grid">
     <div class="about-media reveal">
-      <img src="assets/about.jpg" alt="من أعمال سنديان الخليج الزراعية" loading="lazy" width="572" height="868">
+      <img src="assets/field.jpg" alt="جرار يرش محصولًا أخضر في حقل زراعي وقت الغروب" loading="lazy" width="800" height="1000">
       <div class="big-num" data-counter-group>
         <span class="odo" data-to="38" aria-label="38"></span>
         <p>عامًا من الخبرة والتميّز</p>
@@ -507,7 +569,7 @@ dialog[open]{animation:dlg .45s var(--ease)}
       </article>
     </div>
     <div class="mini-stats" data-counter-group>
-      <div class="mini"><span class="odo" data-to="9" aria-label="9"></span><span class="lbl">علامات تجارية للبذور نوفرها</span></div>
+      <div class="mini"><span class="odo" data-to="7" aria-label="7"></span><span class="lbl">علامات تجارية للبذور نوفرها</span></div>
       <div class="mini"><span class="odo" data-to="6" aria-label="6"></span><span class="lbl">خدمات ومنتجات متكاملة</span></div>
       <div class="mini"><span class="odo" data-to="25" aria-label="25"></span><span class="lbl">عامًا لبذورنا في السوق السعودي</span></div>
       <div class="mini"><span class="odo" data-to="4" aria-label="4"></span><span class="lbl">مدن نخدمها بفروعنا</span></div>
@@ -533,17 +595,44 @@ dialog[open]{animation:dlg .45s var(--ease)}
           <li data-at=".95">اليوم: 9 فروع و700 مشروع و500 عميل</li>
         </ol>
       </div>
-      <svg class="plant" viewBox="0 0 300 420" aria-hidden="true">
-        <ellipse cx="150" cy="400" rx="120" ry="16" fill="#cbbf9f"/>
-        <path d="M70 400 Q150 370 230 400" fill="#8a6b47"/>
-        <path class="stem" id="gStem" d="M150 398 C150 340 140 300 152 250 S 160 160 150 70"/>
-        <g fill="#118542">
-          <path class="leaf" data-at=".2" d="M150 330 C120 320 96 300 92 276 C120 278 142 296 150 330Z"/>
-          <path class="leaf" data-at=".35" d="M151 290 C180 282 204 262 210 236 C180 240 158 258 151 290Z" fill="#1fa055"/>
-          <path class="leaf" data-at=".5" d="M153 240 C122 230 100 206 98 178 C128 184 148 206 153 240Z"/>
-          <path class="leaf" data-at=".65" d="M155 196 C186 188 208 164 212 136 C182 142 160 164 155 196Z" fill="#1fa055"/>
-          <path class="leaf" data-at=".8" d="M152 150 C126 140 110 118 110 94 C134 100 150 120 152 150Z" fill="#1d55a3"/>
-          <path class="leaf" data-at=".92" d="M150 76 C140 52 146 26 160 10 C172 32 166 58 150 76Z" fill="#7cc576"/>
+      <svg class="planting" id="gPlant" viewBox="-75 0 356 260" aria-hidden="true">
+        <g stroke="#0a2b1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path fill="#8a6b47" d="M24 240Q25 216 47 215Q58 193 81 203Q103 184 126 203Q147 193 157 216Q177 216 182 240Z"/>
+          <ellipse fill="#5b432c" cx="103" cy="213" rx="20" ry="6" stroke="none"/>
+          <g class="pl-breeze"><g class="pl-plant">
+            <path d="M103 222V87" fill="none" stroke-width="7"/>
+            <g transform="translate(103 146)"><g class="pl-leaf">
+              <path fill="#1fa055" d="M0 0Q-79 12-71-69Q5-78 0 0Z"/>
+              <path fill="#118542" stroke="none" d="M-67-48Q-52-13-4-15L-3-3Q-62 4-67-48"/>
+              <path fill="none" d="M0 0L-43-42M-24-24V-43M-15-15H-40"/>
+            </g></g>
+            <g transform="translate(103 146)"><g class="pl-leaf pl-right">
+              <path fill="#118542" d="M0 0Q79 12 71-69Q-5-78 0 0Z"/>
+              <path fill="#0c6a34" stroke="none" d="M67-48Q52-13 4-15L3-3Q62 4 67-48"/>
+              <path fill="none" d="M0 0L43-42M24-24V-43M15-15H40"/>
+            </g></g>
+            <g transform="translate(103 106)"><g class="pl-leaf pl-top">
+              <path fill="#7cc576" d="M0 0Q-54-42 0-89Q53-44 0 0Z"/>
+              <path fill="#56a851" stroke="none" d="M11-73Q38-40 0-4L-10-15Q15-28 11-73"/>
+              <path fill="none" d="M0 0V-43M0-26L-12-38M0-15L13-28"/>
+            </g></g>
+          </g></g>
+          <g class="pl-seed"><path fill="#b8893f" stroke-width="4" d="M111 181Q114 202 95 202Q94 188 111 181Z"/><path d="M100 197L106 190" stroke="#f1d79a" stroke-width="2.5"/></g>
+          <g class="pl-hand">
+            <path fill="#f3c3a2" d="M244 156L199 135Q176 124 162 136L117 161Q97 171 102 183Q107 190 117 182L153 165L130 181V200Q135 211 145 203Q155 212 162 202Q170 211 180 202L185 194Q211 211 248 194Z"/>
+            <path fill="#e2a284" stroke="none" d="M189 190Q222 186 238 162L243 192Q213 204 189 190Z"/>
+            <path fill="none" d="M145 202V187M162 201V187M180 202V188M134 173L157 155"/>
+            <g class="pl-thumb">
+              <path fill="#f3c3a2" d="M169 167Q174 177 162 177H121Q108 177 111 188Q113 195 123 195H157Q172 195 185 201"/>
+              <path d="M117 185H124" stroke="#fde6d3" stroke-width="4"/>
+            </g>
+            <path fill="#1d55a3" d="M233 146L275 136V201L241 211Z"/>
+            <path fill="#16437f" stroke="none" d="M242 193Q265 187 268 141L272 140V199L243 207Z"/>
+          </g>
+          <path class="pl-cover" stroke="none" fill="#8a6b47" d="M74 222Q83 204 103 205Q123 204 132 222L136 228H70Z"/>
+          <path fill="none" stroke="#b89a6e" stroke-width="4" d="M46 226Q51 221 58 222Q64 209 77 212M93 220Q100 216 110 218"/>
+          <path d="M73 228h3M133 217h2M156 231h3"/>
+          <path d="M24 240H182"/>
         </g>
       </svg>
     </div>
@@ -691,6 +780,7 @@ dialog[open]{animation:dlg .45s var(--ease)}
 
 <dialog id="photoDlg" aria-label="صورة المشروع"><button class="dlg-close" data-close aria-label="إغلاق">×</button><img alt=""><p></p></dialog>
 <dialog id="brandDlg" aria-labelledby="brandTitle"><button class="dlg-close" data-close aria-label="إغلاق">×</button><div class="body"><img alt=""><h3 id="brandTitle"></h3><p></p></div></dialog>
+<dialog id="showDlg" aria-labelledby="scTitle"><button class="dlg-close" data-close aria-label="إغلاق">×</button><div class="sc"><header class="sc-top"><img alt=""><div><h3 id="scTitle"></h3><p id="scCount"></p></div></header><div class="sc-wm" aria-hidden="true"></div><div class="sc-stage" id="scStage" aria-roledescription="عرض دوّار"></div><div class="sc-cap" id="scCap" aria-live="polite"><span class="sc-vr"></span><strong class="sc-ar"></strong><small class="sc-en"></small></div><div class="sc-nav"><button class="sc-btn" type="button" data-step="-1" aria-label="السابق">‹</button><div class="sc-dots" id="scDots"></div><span class="sc-num" id="scNum"></span><button class="sc-btn" type="button" data-step="1" aria-label="التالي">›</button></div></div></dialog>
 
 <script>
 (() => {
@@ -701,14 +791,58 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- data (from sendianalkhalij.com) ---------- */
 const brands = [
   {name:'بذور أبو عسكري',img:'brand-1.png',d:'من أقوى العلامات التجارية لبذور البامية، ومن أقدمها وأكثرها انتشارًا حول المملكة، ومعروفة بإنتاجيتها الممتازة.'},
-  {name:'بذور لالتير',img:'brand-2.png',d:'بذور بنغلاديشية عالمية تمتاز بإنتاجية وفيرة، وأنواع معروفة بجودتها وقدرتها على إنتاج كميات كبيرة من الثمار.'},
-  {name:'بذور رويال جولد الأمريكية',img:'brand-3.png',d:'سنديان الخليج وكيل حصري لبذور رويال جولد عالية الجودة والهجينة، التي تتميز بمناعتها لكثير من الأمراض وتحملها وإنتاجها الوفير.'},
-  {name:'بذور أبو جمل',img:'brand-4.png',d:'من أنقى البذور والتقاوي المصرية الموجودة في السوق السعودي منذ 25 سنة، والتي تتميز بجودتها في الإنبات والإنتاج النقي.'},
+  {name:'بذور لالتير',img:'brand-2.png',d:'بذور بنغلاديشية عالمية تمتاز بإنتاجية وفيرة، وأنواع معروفة بجودتها وقدرتها على إنتاج كميات كبيرة من الثمار.',
+   products:[
+     {img:'laltir-1.jpg',vr:'FUJIAN F1',ar:'لوف أملس',en:'Sponge Gourd'},
+     {img:'laltir-2.jpg',vr:'MARTINA F1',ar:'قرع طويل (دبّاء)',en:'Bottle Gourd'},
+     {img:'laltir-3.jpg',vr:'HERO F1',ar:'لوف مضلّع',en:'Ridge Gourd'},
+     {img:'laltir-4.jpg',ar:'قرع عسلي',en:'Pumpkin'},
+     {img:'laltir-5.jpg',vr:'JUPITER F1',ar:'قرع شمعي',en:'Wax Gourd'},
+     {img:'laltir-6.jpg',ar:'قرع مُرّ (كريلا)',en:'Bitter Gourd'}
+   ]},
+  {name:'بذور رويال جولد الأمريكية',short:'رويال جولد',img:'brand-3.png',d:'سنديان الخليج وكيل حصري لبذور رويال جولد عالية الجودة والهجينة، التي تتميز بمناعتها لكثير من الأمراض وتحملها وإنتاجها الوفير.',
+   products:[
+     {img:'royal-1.jpg',vr:'F1',ar:'شمام شوغر بول',en:'Melon Sugar Ball'},
+     {img:'royal-2.jpg',vr:'F1',ar:'حبحب جلوري جامبو',en:'Watermelon Glory Jumbo'},
+     {img:'royal-3.jpg',ar:'جزر نانتس',en:'Carrot Nantes'},
+     {img:'royal-4.jpg',ar:'فلفل حلو كاليفورنيا وندر',en:'Sweet Pepper California Wonder'},
+     {img:'royal-5.jpg',ar:'شمندر أحمر ديترويت نيرو',en:'Red Beet Detroit Nero'},
+     {img:'royal-6.jpg',ar:'فلفل حلو كاليفورنيا وندر 300',en:'Sweet Pepper California Wonder 300'},
+     {img:'royal-7.jpg',vr:'F1',ar:'بصل أخضر جرين بنشنج',en:'Green Onion Green Bunching'},
+     {img:'royal-8.jpg',ar:'بصل أبيض وايت جرانو',en:'White Onion White Grano'},
+     {img:'royal-9.jpg',ar:'حبحب تشارلستون جراي',en:'Watermelon Charleston Grey'},
+     {img:'royal-10.jpg',ar:'فجل تشامبيون',en:'Radish Champion'},
+     {img:'royal-11.jpg',ar:'شمام أناناس',en:'Melon Ananas'},
+     {img:'royal-12.jpg',ar:'خيار بيت ألفا',en:'Cucumber Beit Alpha'},
+     {img:'royal-13.jpg',ar:'حبحب شوغر بيبي',en:'Watermelon Sugar Baby'}
+   ]},
+  {name:'بذور أبو جمل',short:'أبو جمل',img:'brand-4.png',d:'من أنقى البذور والتقاوي المصرية الموجودة في السوق السعودي منذ 25 سنة، والتي تتميز بجودتها في الإنبات والإنتاج النقي.',
+   products:[
+     {img:'jamal-1.jpg',ar:'كزبرة',en:'Coriander'},
+     {img:'jamal-2.jpg',ar:'كرّات',en:'Leek'},
+     {img:'jamal-3.jpg',ar:'رجلة',en:'Purslane'},
+     {img:'jamal-4.jpg',ar:'فجل أبيض',en:'White Radish'},
+     {img:'jamal-5.jpg',ar:'جرجير',en:'Arugula'},
+     {img:'jamal-6.jpg',ar:'شبت',en:'Dill'},
+     {img:'jamal-7.jpg',ar:'بقدونس',en:'Parsley'},
+     {img:'jamal-8.jpg',ar:'سبانخ',en:'Spinach'}
+   ]},
   {name:'بذور أبو تمساح',img:'brand-5.png',d:'من أنقى البذور الموجودة في السوق السعودي منذ 25 سنة، وتتميز بجودتها في الإنبات والإنتاج النقي.'},
-  {name:'بذور أجروامبكس',d:'سنديان الخليج وكيل حصري لبذورها عالية الجودة والهجينة، التي تمتاز بمناعتها لكثير من الأمراض وتحملها وإنتاجها الوفير.'},
   {name:'بذور باهوجا',img:'brand-6.png',d:'من أنقى البذور والتقاوي الهندية الموجودة في السوق السعودي منذ 25 سنة، والتي تتميز بجودتها في الإنبات والإنتاج النقي.'},
-  {name:'بذور بوتنت أبو شمس',img:'brand-7.png',d:'سنديان الخليج وكيل حصري لبذورها عالية الجودة والهجينة، التي تمتاز بمناعتها لكثير من الأمراض وتحملها وإنتاجها الوفير.'},
-  {name:'بذور هرتس',d:'باكت سنديان الخليج. وكلاء حصريون لبذورها عالية الجودة والهجينة، التي تتميز بمناعتها لكثير من الأمراض وتحملها وإنتاجها الوفير.'}
+  {name:'بذور بوتنت أبو شمس',short:'أبو شمس',img:'brand-7.png',d:'سنديان الخليج وكيل حصري لبذورها عالية الجودة والهجينة، التي تمتاز بمناعتها لكثير من الأمراض وتحملها وإنتاجها الوفير.',
+   products:[
+     {img:'shams-1.jpg',ar:'كوسة',en:'Zucchini'},
+     {img:'shams-2.jpg',ar:'طماطم',en:'Tomato'},
+     {img:'shams-3.jpg',ar:'قثاء (خيار أرمني)',en:'Armenian Cucumber'},
+     {img:'shams-4.jpg',ar:'باذنجان',en:'Eggplant'},
+     {img:'shams-5.jpg',ar:'فلفل حار',en:'Hot Pepper'},
+     {img:'shams-6.jpg',ar:'حبحب',en:'Watermelon'},
+     {img:'shams-7.jpg',ar:'بامية',en:'Okra'},
+     {img:'shams-8.jpg',ar:'فجل أبيض',en:'White Radish'},
+     {img:'shams-9.jpg',ar:'قرع عسلي',en:'Pumpkin'},
+     {img:'shams-10.jpg',ar:'جزر',en:'Carrot'},
+     {img:'shams-11.jpg',ar:'شمام',en:'Cantaloupe'}
+   ]}
 ];
 const branches = [
   {name:'فرع الكعكية',addr:'مكة المكرمة — الكعكية',phone:'0125577773',c:'makkah',map:'https://maps.app.goo.gl/Kd5z11vrpozEnZQC9'},
@@ -811,10 +945,8 @@ $('#marquee').innerHTML = half + half;
 
 /* ---------- scroll: progress, header, parallax, growth ---------- */
 const bar = $('#progress'), head = $('#top-bar'), toTop = $('#toTop');
-const growth = $('#growth'), gYear = $('#gYear'), gYears = $('#gYears'), gBar = $('#gBar'), stem = $('#gStem');
-const stemLen = stem.getTotalLength();
-stem.style.strokeDasharray = stemLen;
-const leaves = $$('.plant .leaf'), steps = $$('#gSteps li');
+const growth = $('#growth'), gYear = $('#gYear'), gYears = $('#gYears'), gBar = $('#gBar'), gPlant = $('#gPlant');
+const steps = $$('#gSteps li');
 const parallax = $$('[data-parallax]');
 let ticking = false;
 function onScroll(){
@@ -830,8 +962,7 @@ function onScroll(){
   gYear.textContent = 1988 + yrs;
   gYears.textContent = yrs;
   gBar.style.transform = `scaleX(${p})`;
-  stem.style.strokeDashoffset = stemLen * (1 - Math.min(1, p * 1.05));
-  leaves.forEach(l => l.classList.toggle('on', p >= +l.dataset.at));
+  gPlant.style.setProperty('--t', (Math.min(1, p * 1.1) * 8.1).toFixed(3)); /* scrub the 9s timeline up to the fully grown frame */
   steps.forEach(s => s.classList.toggle('on', p >= +s.dataset.at));
   checkWatch();
   ticking = false;
@@ -890,10 +1021,99 @@ const brandDlg = $('#brandDlg');
 $('#brandGrid').addEventListener('click', e => {
   const btn = e.target.closest('.brand'); if (!btn) return;
   const b = brands[+btn.dataset.b], img = $('img', brandDlg);
+  if (b.products) return openShowcase(b);
   img.hidden = !b.img; if (b.img){ img.src = 'assets/' + b.img; img.alt = b.name; }
   $('h3', brandDlg).textContent = b.name; $('p', brandDlg).textContent = b.d;
   brandDlg.showModal();
 });
+
+/* brand showcase: 3D coverflow of the real packs */
+const showDlg = $('#showDlg'), scStage = $('#scStage'), scDots = $('#scDots'), scCap = $('#scCap');
+const sc = {items: [], cur: 0, n: 0, timer: 0, hover: false, range: 2};
+function scGeom(){
+  const W0 = scStage.clientWidth, H0 = scStage.clientHeight, narrow = W0 < 700;
+  sc.range = narrow ? 1 : 2;
+  const W = Math.max(110, Math.min(narrow ? W0 / 1.7 : W0 / 3.3, H0 * .8, 400));
+  return {W, g1: W * (narrow ? .9 : .8), g2: W * .56};
+}
+function scPos(d, g){
+  const a = Math.abs(d), s = Math.sign(d);
+  const x = a === 0 ? 0 : s * (g.g1 + (a - 1) * g.g2);
+  const k = [1, .74, .56, .44][Math.min(a, 3)];
+  return `translate(-50%,-50%) translateX(${x.toFixed(1)}px) perspective(1100px) rotateY(${(-s * Math.min(a, 2) * 22)}deg) scale(${k})`;
+}
+function scLayout(){
+  const {items, cur, n} = sc; if (!n) return;
+  const g = scGeom();
+  items.forEach((el, i) => {
+    let d = i - cur; if (d > n / 2) d -= n; if (d <= -n / 2) d += n;
+    const a = Math.abs(d), hidden = a > sc.range, was = el._a ?? 99;
+    el.style.width = g.W + 'px';
+    if (was > sc.range) {          /* coming from (or staying) off-stage: jump to the near edge without sweeping across */
+      el.style.transition = 'none';
+      el.style.transform = scPos(Math.sign(d || 1) * (sc.range + 1), g);
+      el.offsetWidth;
+      el.style.transition = '';
+    }
+    el.style.transform = scPos(d, g);
+    el.style.opacity = hidden ? 0 : a === 2 ? .5 : 1;
+    el.style.zIndex = 10 - a;
+    el.style.pointerEvents = hidden ? 'none' : '';
+    el.style.setProperty('--dl', a * 110 + 'ms');
+    el.classList.toggle('on', a === 0);
+    el.setAttribute('aria-hidden', a === 0 ? 'false' : 'true');
+    el._a = a;
+  });
+  const x = sc.b.products[cur];
+  const named = x.vr && x.vr !== 'F1';   /* a real variety name (FUJIAN F1) vs just the hybrid mark */
+  $('.sc-vr', scCap).textContent = named ? x.vr : x.en + (x.vr ? ' F1' : '');
+  $('.sc-ar', scCap).textContent = x.ar;
+  $('.sc-en', scCap).textContent = named ? x.en : '';
+  scCap.classList.remove('swap'); scCap.offsetWidth; scCap.classList.add('swap');
+  $$('button', scDots).forEach((d, i) => d.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+  $('#scNum').textContent = `${cur + 1} / ${n}`;
+}
+function scGo(k){ sc.cur = (k % sc.n + sc.n) % sc.n; scLayout(); scAuto(); }
+function scAuto(){
+  clearInterval(sc.timer);
+  if (!reduced) sc.timer = setInterval(() => { if (!sc.hover && showDlg.open) scGo(sc.cur + 1); }, 3800);
+}
+function openShowcase(b){
+  const short = b.short || b.name.replace('بذور ', '');
+  sc.b = b; sc.n = b.products.length; sc.cur = 0;
+  const logo = $('.sc-top img', showDlg); logo.src = 'assets/' + b.img; logo.alt = b.name;
+  $('#scTitle').textContent = b.name;
+  $('#scCount').textContent = `${sc.n} أصناف متوفرة`;
+  $('.sc-wm', showDlg).textContent = short;
+  scStage.innerHTML = b.products.map((x, i) => `<img class="sc-item enter" src="assets/${x.img}" alt="عبوة بذور ${x.ar} من ${short}" draggable="false" data-i="${i}">`).join('');
+  scDots.innerHTML = b.products.map((x, i) => `<button type="button" data-i="${i}" aria-label="${x.ar}"></button>`).join('');
+  sc.items = $$('.sc-item', scStage);
+  showDlg.showModal();
+  scLayout();
+  setTimeout(() => sc.items.forEach(el => el.classList.remove('enter')), 1500);
+  scAuto();
+}
+showDlg.addEventListener('close', () => clearInterval(sc.timer));
+$$('.sc-btn', showDlg).forEach(btn => btn.addEventListener('click', () => scGo(sc.cur + +btn.dataset.step)));
+scDots.addEventListener('click', e => { const d = e.target.closest('button'); if (d) scGo(+d.dataset.i); });
+let scDown = null, scDragged = false;
+scStage.addEventListener('pointerdown', e => { scDown = e.clientX; scDragged = false; });
+scStage.addEventListener('pointerup', e => {
+  if (scDown === null) return;
+  const dx = e.clientX - scDown; scDown = null;
+  if (Math.abs(dx) > 40){ scDragged = true; scGo(sc.cur + (dx < 0 ? 1 : -1)); }
+});
+scStage.addEventListener('click', e => {
+  const it = e.target.closest('.sc-item'); if (!it || scDragged) return;
+  if (+it.dataset.i !== sc.cur) scGo(+it.dataset.i);
+});
+scStage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') sc.hover = true; });
+scStage.addEventListener('pointerleave', () => { sc.hover = false; });
+showDlg.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight'){ e.preventDefault(); scGo(sc.cur + 1); }
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); scGo(sc.cur - 1); }
+});
+addEventListener('resize', () => { if (showDlg.open) scLayout(); });
 $$('dialog').forEach(d => {
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
 });
