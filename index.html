@@ -368,6 +368,7 @@ dialog[open]{animation:dlg .45s var(--ease)}
 .sc-ar{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.3;color:var(--ink)}
 .sc-en{color:var(--muted);font-size:.9rem;direction:ltr}
 .sc-nav{display:flex;align-items:center;justify-content:center;gap:16px;direction:ltr}
+.sc-nav[hidden]{display:none}
 .sc-btn{width:54px;height:54px;flex:none;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:1.7rem;line-height:1;display:grid;place-items:center;box-shadow:0 12px 26px -14px rgba(10,43,31,.45);transition:transform .3s var(--ease),background .3s,color .3s}
 .sc-btn:hover{background:var(--green);color:#fff;transform:scale(1.08)}
 .sc-dots{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;max-width:min(560px,60vw)}
@@ -790,7 +791,10 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- data (from sendianalkhalij.com) ---------- */
 const brands = [
-  {name:'بذور أبو عسكري',img:'brand-1.png',d:'من أقوى العلامات التجارية لبذور البامية، ومن أقدمها وأكثرها انتشارًا حول المملكة، ومعروفة بإنتاجيتها الممتازة.'},
+  {name:'بذور أبو عسكري',short:'أبو عسكري',img:'brand-1.png',d:'من أقوى العلامات التجارية لبذور البامية، ومن أقدمها وأكثرها انتشارًا حول المملكة، ومعروفة بإنتاجيتها الممتازة.',
+   products:[
+     {img:'askari-1.jpg',vr:'PARBHANI KRANTI',ar:'بامية باربهاني كرانتي',en:'Okra (Bhindi) · 5 kg'}
+   ]},
   {name:'بذور لالتير',img:'brand-2.png',d:'بذور بنغلاديشية عالمية تمتاز بإنتاجية وفيرة، وأنواع معروفة بجودتها وقدرتها على إنتاج كميات كبيرة من الثمار.',
    products:[
      {img:'laltir-1.jpg',vr:'FUJIAN F1',ar:'لوف أملس',en:'Sponge Gourd'},
@@ -827,7 +831,10 @@ const brands = [
      {img:'jamal-7.jpg',ar:'بقدونس',en:'Parsley'},
      {img:'jamal-8.jpg',ar:'سبانخ',en:'Spinach'}
    ]},
-  {name:'بذور أبو تمساح',img:'brand-5.png',d:'من أنقى البذور الموجودة في السوق السعودي منذ 25 سنة، وتتميز بجودتها في الإنبات والإنتاج النقي.'},
+  {name:'بذور أبو تمساح',short:'أبو تمساح',img:'brand-5.png',d:'من أنقى البذور الموجودة في السوق السعودي منذ 25 سنة، وتتميز بجودتها في الإنبات والإنتاج النقي.',
+   products:[
+     {img:'timsah-1.jpg',vr:'PARBHANI KRANTI',ar:'بامية باربهاني كرانتي',en:'Okra Parbhani Kranti Seeds'}
+   ]},
   {name:'بذور باهوجا',img:'brand-6.png',d:'من أنقى البذور والتقاوي الهندية الموجودة في السوق السعودي منذ 25 سنة، والتي تتميز بجودتها في الإنبات والإنتاج النقي.'},
   {name:'بذور بوتنت أبو شمس',short:'أبو شمس',img:'brand-7.png',d:'سنديان الخليج وكيل حصري لبذورها عالية الجودة والهجينة، التي تمتاز بمناعتها لكثير من الأمراض وتحملها وإنتاجها الوفير.',
    products:[
@@ -1033,7 +1040,8 @@ const sc = {items: [], cur: 0, n: 0, timer: 0, hover: false, range: 2};
 function scGeom(){
   const W0 = scStage.clientWidth, H0 = scStage.clientHeight, narrow = W0 < 700;
   sc.range = narrow ? 1 : 2;
-  const W = Math.max(110, Math.min(narrow ? W0 / 1.7 : W0 / 3.3, H0 * .8, 400));
+  const W = sc.n === 1 ? Math.min(W0 * .8, H0 * .85, 440) /* a lone pack gets the whole stage */
+    : Math.max(110, Math.min(narrow ? W0 / 1.7 : W0 / 3.3, H0 * .8, 400));
   return {W, g1: W * (narrow ? .9 : .8), g2: W * .56};
 }
 function scPos(d, g){
@@ -1076,20 +1084,25 @@ function scLayout(){
 function scGo(k){ sc.cur = (k % sc.n + sc.n) % sc.n; scLayout(); scAuto(); }
 function scAuto(){
   clearInterval(sc.timer);
-  if (!reduced) sc.timer = setInterval(() => { if (!sc.hover && showDlg.open) scGo(sc.cur + 1); }, 3800);
+  if (!reduced && sc.n > 1) sc.timer = setInterval(() => { if (!sc.hover && showDlg.open) scGo(sc.cur + 1); }, 3800);
 }
 function openShowcase(b){
   const short = b.short || b.name.replace('بذور ', '');
   sc.b = b; sc.n = b.products.length; sc.cur = 0;
   const logo = $('.sc-top img', showDlg); logo.src = 'assets/' + b.img; logo.alt = b.name;
   $('#scTitle').textContent = b.name;
-  $('#scCount').textContent = `${sc.n} أصناف متوفرة`;
+  $('#scCount').textContent = sc.n === 1 ? 'صنف واحد متوفر' : `${sc.n} أصناف متوفرة`;
   $('.sc-wm', showDlg).textContent = short;
   scStage.innerHTML = b.products.map((x, i) => `<img class="sc-item enter" src="assets/${x.img}" alt="عبوة بذور ${x.ar} من ${short}" draggable="false" data-i="${i}">`).join('');
   scDots.innerHTML = b.products.map((x, i) => `<button type="button" data-i="${i}" aria-label="${x.ar}"></button>`).join('');
   sc.items = $$('.sc-item', scStage);
+  $('.sc-nav', showDlg).hidden = sc.n < 2;
   showDlg.showModal();
+  /* first placement is instant; the entrance animation does the reveal */
+  sc.items.forEach(el => { el._a = 0; el.style.transition = 'none'; });
   scLayout();
+  scStage.offsetWidth;
+  sc.items.forEach(el => { el.style.transition = ''; });
   setTimeout(() => sc.items.forEach(el => el.classList.remove('enter')), 1500);
   scAuto();
 }
