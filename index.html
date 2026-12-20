@@ -118,10 +118,9 @@ header.site.scrolled{background:rgba(246,242,232,.88);backdrop-filter:blur(14px)
 
 /* ---------- marquee ---------- */
 .marquee{background:var(--green);color:#fff;overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:-22px -10px 0;position:relative;z-index:2}
-.marquee-track{display:flex;gap:0;width:max-content;animation:marq 38s linear infinite;font-weight:600;font-size:1.2rem}
+.marquee-track{display:flex;gap:0;width:max-content;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden;font-weight:600;font-size:1.2rem}
 .marquee-track span{display:flex;align-items:center;gap:48px;padding-inline:24px;white-space:nowrap}
 .marquee-track span::after{content:"✦";color:var(--leaf)}
-@keyframes marq{to{transform:translateX(50%)}}
 
 /* ---------- sections ---------- */
 section{position:relative}
@@ -431,7 +430,7 @@ dialog[open]{animation:dlg .45s var(--ease)}
   .chip{flex:1 1 0;min-width:0;gap:6px;padding:9px 10px;border-radius:14px}
   .chip b{font-size:1.15rem}
   .chip small{font-size:.7rem}
-  .about-media img{aspect-ratio:1/1}
+  .about-media img{aspect-ratio:1/1;object-position:50% 0}
   .about-media .big-num{bottom:-24px;padding:16px 20px}
   .stat-grid{grid-template-columns:1fr 1fr;gap:12px}
   .stat{padding:20px 14px 18px;border-radius:20px}
@@ -999,6 +998,25 @@ function observeReveals(root = document){
 const words = ['البذور والتقاوي','الأسمدة والمبيدات','شبك الظل','تربة البيتموس','تنسيق الحدائق','شبكات الري','العناية والصيانة','منذ 1988'];
 const half = words.map(w => `<span>${w}</span>`).join('');
 $('#marquee').innerHTML = half + half;
+(() => {
+  const track = $('#marquee');
+  let x = 0, last = 0, halfW = 0;
+  const measure = () => { halfW = track.scrollWidth / 2; };
+  measure();
+  addEventListener('resize', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  const tick = (t) => {
+    const dt = last ? Math.min(t - last, 100) : 0;
+    last = t;
+    if (halfW) {
+      x += dt * halfW / 38000;
+      if (x >= halfW) x -= halfW;
+      track.style.transform = `translate3d(${x}px,0,0)`;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
 
 /* ---------- scroll: progress, header, parallax, growth ---------- */
 const bar = $('#progress'), head = $('#top-bar'), toTop = $('#toTop');
