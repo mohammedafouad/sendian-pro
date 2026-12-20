@@ -228,20 +228,20 @@ section{position:relative}
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .svc{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s,opacity .4s;isolation:isolate;display:flex;flex-direction:column}
 .svc::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1}
-.svc:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(10,43,31,.5)}
-.svc:hover::before{transform:none}
-.svc:hover,.svc:hover p{color:#fff}
+.svc:hover,.svc.act{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(10,43,31,.5)}
+.svc:hover::before,.svc.act::before{transform:none}
+.svc:hover,.svc:hover p,.svc.act,.svc.act p{color:#fff}
 .svc .idx{position:absolute;top:22px;left:26px;font-size:3.2rem;font-weight:700;color:transparent;-webkit-text-stroke:1.5px rgba(17,133,66,.35);transition:-webkit-text-stroke-color .4s}
-.svc:hover .idx{-webkit-text-stroke-color:rgba(124,197,118,.6)}
+.svc:hover .idx,.svc.act .idx{-webkit-text-stroke-color:rgba(124,197,118,.6)}
 .svc .ico{width:58px;height:58px;border-radius:16px;background:rgba(17,133,66,.1);color:var(--green);display:grid;place-items:center;margin-bottom:22px;transition:background .4s,color .4s,transform .5s var(--ease)}
-.svc:hover .ico{background:var(--green);color:#fff;transform:rotate(-8deg)}
+.svc:hover .ico,.svc.act .ico{background:var(--green);color:#fff;transform:rotate(-8deg)}
 .svc .ico svg{width:28px;height:28px}
 .svc h3{font-size:1.3rem;margin-bottom:10px}
 .svc p{color:var(--muted);transition:color .4s;flex:1}
 .svc .tag{display:inline-block;font-size:.8rem;font-weight:600;color:var(--blue);background:rgba(29,85,163,.08);padding:3px 10px;border-radius:999px;margin-bottom:14px;align-self:flex-start}
-.svc:hover .tag{background:rgba(255,255,255,.12);color:#cfe0ff}
+.svc:hover .tag,.svc.act .tag{background:rgba(255,255,255,.12);color:#cfe0ff}
 .svc .more{margin-top:20px;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--green);background:none;border:0;padding:0;align-self:flex-start}
-.svc:hover .more{color:var(--leaf)}
+.svc:hover .more,.svc.act .more{color:var(--leaf)}
 .svc .more svg{width:16px;height:16px}
 .svc.hide{display:none}
 .store-band{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(110deg,var(--blue),#2a6fc9);color:#fff;border-radius:var(--radius);padding:30px 36px}
@@ -1043,6 +1043,28 @@ function onScroll(){
   ticking = false;
 }
 addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+
+/* ---------- touch screens: highlight the service card in view ---------- */
+if (matchMedia('(hover:none)').matches) {
+  const cards = $$('.svc');
+  let busy = false;
+  const pick = () => {
+    busy = false;
+    const mid = innerHeight * 0.5;
+    let best = null, bestD = Infinity;
+    cards.forEach(c => {
+      if (c.classList.contains('hide')) return;
+      const r = c.getBoundingClientRect();
+      if (r.bottom < innerHeight * 0.2 || r.top > innerHeight * 0.8) return;
+      const d = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (d < bestD) { bestD = d; best = c; }
+    });
+    cards.forEach(c => c.classList.toggle('act', c === best));
+  };
+  addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(pick); } }, {passive:true});
+  cards.forEach(c => c.addEventListener('click', () => { cards.forEach(x => x.classList.toggle('act', x === c)); }));
+  pick();
+}
 addEventListener('resize', onScroll);
 onScroll();
 toTop.addEventListener('click', () => scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'}));
