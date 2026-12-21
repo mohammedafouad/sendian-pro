@@ -43,6 +43,10 @@ p{margin:0}
 .btn-primary:hover{background:var(--green-2);transform:translateY(-2px)}
 .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-store{background:#fff;color:var(--ink);box-shadow:0 10px 30px -12px rgba(255,255,255,.35)}
+.btn-store svg{color:var(--green)}
+.btn-store:hover{background:#eaf5e6;transform:translateY(-2px)}
+.btn-store:hover svg{transform:none}
 .btn-dark{background:var(--ink);color:#fff}
 .btn-dark:hover{background:var(--ink-2);transform:translateY(-2px)}
 
@@ -483,6 +487,9 @@ dialog[open]{animation:dlg .45s var(--ease)}
   <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6.5C12 4 10.5 2.5 9 3s-1.5 3 .7 4.3M14.3 7.7C16.5 6.5 18 7.5 17.8 9s-2.6 2-4 1M12 11.5V22m0-5c-2-2-5-2-6-1 1 2 4 3 6 1Zm0 0c2-2 5-2 6-1-1 2-4 3-6 1M9.7 7.7C7.5 6.5 6 7.5 6.2 9s2.6 2 4 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.7 6.3 9a7.5 7.5 0 1 0 11.4 0L12 2.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M6.5 14h11l-1.6 7.2a1 1 0 0 1-1 .8H9.1a1 1 0 0 1-1-.8L6.5 14ZM12 14V9m0 0C12 5.5 9.8 3.5 6 3.5c0 3.5 2.2 5.5 6 5.5Zm0 0c0-3 2.2-5 5.8-5 0 3.2-2.2 5-5.8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m3 16 5-5 4.5 4.5 3-3L21 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.5" cy="8.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tractor" viewBox="0 0 24 24"><circle cx="7" cy="17" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 15.5V10h8l2 4.5h6.5V16M5.5 10V5.5h4.5L11.5 10M10.5 17H16M16.5 14.5V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 2v4M8 2v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -530,6 +537,7 @@ dialog[open]{animation:dlg .45s var(--ease)}
       <p class="hero-lead fade-up d1">من البذرة إلى الحديقة، نرافقك بخبرة زراعية ومنتجات موثوقة من شركات عالمية عريقة… لتنمو أحلامك على أرض الواقع.</p>
       <div class="hero-actions fade-up d2">
         <a class="btn btn-primary" href="#services">اكتشف خدماتنا <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-store" href="https://salla.sa/sendianalkhalij.agri/" target="_blank" rel="noopener"><svg><use href="#i-bag"/></svg> تسوّق من متجرنا</a>
         <a class="btn btn-ghost" href="#quote">احصل على عرض سعر</a>
       </div>
       <div class="hero-chips fade-up d3" data-counter-group>
@@ -609,7 +617,7 @@ dialog[open]{animation:dlg .45s var(--ease)}
     </div>
     <div class="mini-stats" data-counter-group>
       <div class="mini"><span class="odo" data-to="8" aria-label="8"></span><span class="lbl">علامات تجارية للبذور نوفرها</span></div>
-      <div class="mini"><span class="odo" data-to="6" aria-label="6"></span><span class="lbl">خدمات ومنتجات متكاملة</span></div>
+      <div class="mini"><span class="odo" data-to="9" aria-label="9"></span><span class="lbl">خدمات ومنتجات متكاملة</span></div>
       <div class="mini"><span class="odo" data-to="25" aria-label="25"></span><span class="lbl">عامًا لبذورنا في السوق السعودي</span></div>
       <div class="mini"><span class="odo" data-to="4" aria-label="4"></span><span class="lbl">مدن نخدمها بفروعنا</span></div>
     </div>
@@ -696,6 +704,9 @@ dialog[open]{animation:dlg .45s var(--ease)}
       <article class="svc reveal" data-cat="gardens"><span class="idx num">04</span><div class="ico"><svg><use href="#i-flower"/></svg></div><span class="tag">خدمات</span><h3>تنسيق الحدائق</h3><p>تنسيق الحدائق وتجهيز المباني والمرافق بالنباتات الطبيعية والصناعية.</p><button class="more" type="button" data-quote="تنسيق الحدائق">اطلب الخدمة <svg><use href="#i-arrow"/></svg></button></article>
       <article class="svc reveal" data-cat="gardens"><span class="idx num">05</span><div class="ico"><svg><use href="#i-drop"/></svg></div><span class="tag">خدمات</span><h3>شبكات الري</h3><p>تنفيذ شبكات ري تلبّي احتياجات النباتات والمساحات الخضراء في مشروعك.</p><button class="more" type="button" data-quote="شبكات الري">اطلب الخدمة <svg><use href="#i-arrow"/></svg></button></article>
       <article class="svc reveal" data-cat="gardens"><span class="idx num">06</span><div class="ico"><svg><use href="#i-scissors"/></svg></div><span class="tag">خدمات</span><h3>العناية والصيانة</h3><p>زيارات التسميد والعناية بالزرع ومعالجته، للحفاظ على حيوية نباتاتك.</p><button class="more" type="button" data-quote="العناية والصيانة">اطلب الخدمة <svg><use href="#i-arrow"/></svg></button></article>
+      <article class="svc reveal" data-cat="products"><span class="idx num">07</span><div class="ico"><svg><use href="#i-pot"/></svg></div><span class="tag">منتجات</span><h3>نباتات طبيعية وصناعية</h3><p>تشكيلة من النباتات الطبيعية والصناعية لتزيين المنازل والمكاتب والمساحات الداخلية والخارجية.</p><a class="more" href="https://salla.sa/sendianalkhalij.agri/" target="_blank" rel="noopener">تسوّق النباتات <svg><use href="#i-arrow"/></svg></a></article>
+      <article class="svc reveal" data-cat="products"><span class="idx num">08</span><div class="ico"><svg><use href="#i-frame"/></svg></div><span class="tag">منتجات</span><h3>لوحات فنية وديكورات</h3><p>لوحات فنية وقطع ديكور تضيف لمسة جمالية لمساحاتك وتكمّل تنسيق حديقتك.</p><a class="more" href="https://salla.sa/sendianalkhalij.agri/" target="_blank" rel="noopener">تسوّق الديكورات <svg><use href="#i-arrow"/></svg></a></article>
+      <article class="svc reveal" data-cat="products"><span class="idx num">09</span><div class="ico"><svg><use href="#i-tractor"/></svg></div><span class="tag">منتجات</span><h3>معدات وآلات زراعية</h3><p>معدات وآلات وأدوات زراعية تساعدك على إنجاز العمل بكفاءة وتوفير الجهد.</p><button class="more" type="button" data-quote="معدات وآلات زراعية">اطلب عرض سعر <svg><use href="#i-arrow"/></svg></button></article>
     </div>
     <div class="store-band reveal">
       <div><h3>كل ما تحتاجه أرضك، في مكان واحد.</h3><p>اكتشف منتجات سنديان الخليج على متجرنا الإلكتروني.</p></div>
@@ -791,7 +802,7 @@ dialog[open]{animation:dlg .45s var(--ease)}
           <select id="f-svc" name="service" required>
             <option value="">اختر الخدمة</option>
             <option>البذور والتقاوي</option><option>الأسمدة والمبيدات</option><option>مستلزمات الزراعة</option>
-            <option>تنسيق الحدائق</option><option>شبكات الري</option><option>العناية والصيانة</option><option>استفسار عام</option>
+            <option>تنسيق الحدائق</option><option>شبكات الري</option><option>العناية والصيانة</option><option>نباتات طبيعية وصناعية</option><option>لوحات فنية وديكورات</option><option>معدات وآلات زراعية</option><option>استفسار عام</option>
           </select></div>
       </div>
       <div class="field"><label for="f-msg">تفاصيل طلبك</label><textarea id="f-msg" name="msg"></textarea></div>
